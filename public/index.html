@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CertiChain · Blockchain degree verification</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="CertiChain home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <rect x="1" y="1" width="26" height="26" rx="7" fill="#e8735a"/>
+        <path d="M8 14.5l4 4 8-9" fill="none" stroke="#1f3d2e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Certi<span>Chain</span></span>
+    </a>
+
+    <nav class="nav" id="mainNav">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#roles">Who it's for</a>
+      <a href="#security">Security</a>
+      <a href="#chain">Explorer</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#login" class="btn btn-light btn-sm" id="loginLink">Log in</a>
+      <a href="#register" class="btn btn-coral btn-sm" id="registerLink">Get started</a>
+      <div class="who hidden" id="who">
+        <span id="whoName"></span>
+        <a href="#dashboard" class="btn btn-light btn-sm">Dashboard</a>
+        <button class="btn btn-light btn-sm" id="logoutBtn" type="button">Log out</button>
+      </div>
+    </div>
+
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<!-- ================= HOME (website) ================= -->
+<div id="homeView">
+
+  <!-- SCROLL STORY (hero, platform, solution, dashboard) -->
+  <section class="story" id="home" aria-label="Introduction">
+    <div class="story-stage">
+      <canvas id="storyCanvas" aria-hidden="true"></canvas>
+
+      <div class="moment m1" data-range="0,0.2">
+        <span class="eyebrow"><i class="ring"></i><span data-scramble>Blockchain degree verification</span></span>
+        <h1 data-scramble>Degrees you can prove, in seconds.</h1>
+        <p class="lead" data-fade>CertiChain records a tamper-proof fingerprint of every degree on a blockchain. Employers check any certificate in seconds, and any change to the data is caught automatically.</p>
+        <div class="cta-row">
+          <a href="#register" class="btn btn-coral btn-lg" data-wipe>Get started free</a>
+          <button class="btn btn-light btn-lg" id="heroVerify" type="button" data-fade>Verify a degree</button>
+        </div>
+      </div>
+
+      <div class="moment m2" data-range="0.22,0.44">
+        <span class="eyebrow"><i class="ring"></i>About the platform</span>
+        <h2>One system. Three roles.</h2>
+        <p class="lead">Universities issue, employers verify and students hold and share their certificates, all in one place.</p>
+      </div>
+
+      <div class="moment m3" data-range="0.5,0.72">
+        <span class="eyebrow"><i class="ring"></i>The solution</span>
+        <h2>Tamper-proof certificates, verified in seconds.</h2>
+        <p class="lead">Every certificate is anchored on a blockchain. Any change to the stored data is caught instantly, and every revocation is a permanent record.</p>
+      </div>
+
+      <div class="moment m4" data-range="0.84,1">
+        <div class="cert" aria-label="Sample certificate">
+          <div class="cert-top"><span>Degree certificate</span><span class="badge b-valid">VALID</span></div>
+          <h3>Sample Student</h3>
+          <p class="sub">B.Tech, Computer Science &amp; Engineering, 2027</p>
+          <div class="cert-meta"><span>Certificate ID</span><b>CC-A1B2C3D4E5</b></div>
+          <div class="cert-meta"><span>Data check</span><b>Matches</b></div>
+          <div class="cert-meta"><span>Blockchain</span><b>Anchored</b></div>
+          <div class="cert-meta"><span>Status</span><b>Active</b></div>
+          <p class="cert-note">Sample certificate for illustration only.</p>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">Scroll</div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="strip">
+    <div class="wrap strip-grid">
+      <div><b>3</b><span>account types</span></div>
+      <div><b>4</b><span>clear verification results</span></div>
+      <div><b>0</b><span>gas fees</span></div>
+      <div><b>4</b><span>independent checks per certificate</span></div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="block rays-host light" id="how">
+    <canvas class="rays" data-rays="fan,wall" data-theme="light" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>From issue to verification in four steps</h2>
+        <p>No paper trail to chase and no phone calls to the registrar. The certificate carries its own proof.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card"><div class="num">1</div><h3>University issues</h3><p>The university enters the student details, one by one or as a CSV file, from its dashboard.</p></div>
+        <div class="card"><div class="num">2</div><h3>Chain records it</h3><p>The server makes a salted SHA-256 fingerprint of the data. The university signs it, and the signed transaction is sealed into a new block.</p></div>
+        <div class="card"><div class="num">3</div><h3>Employer checks</h3><p>An employer enters the certificate ID or opens the QR code. The server rebuilds the fingerprint and compares it with the chain.</p></div>
+        <div class="card"><div class="num">4</div><h3>Result shown</h3><p>The employer sees VALID, REVOKED, INVALID or NOT FOUND, with every check listed, and can download a PDF report.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="block alt rays-host dark" id="features">
+    <canvas class="rays" data-rays="brush,beam" data-theme="dark" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Features</span>
+        <h2>Everything a degree check needs</h2>
+        <p>Built for a university, the employers who hire its graduates, and the students who hold the degrees.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><div class="icon">✓</div><h3>Tamper detection</h3><p>Any change to a name, degree or year breaks the fingerprint, and the result shows INVALID.</p></div>
+        <div class="card"><div class="icon">⛓</div><h3>Real blockchain ledger</h3><p>Linked blocks, signed transactions and a public explorer where anyone can re-check the whole chain.</p></div>
+        <div class="card"><div class="icon">⟳</div><h3>Revocation on the chain</h3><p>A revocation is a new block. The original record stays, so the history is a permanent audit trail.</p></div>
+        <div class="card"><div class="icon">▦</div><h3>QR and PDF certificates</h3><p>Each certificate downloads as a PDF with a QR code that opens the verification page.</p></div>
+        <div class="card"><div class="icon">⇪</div><h3>Student share links</h3><p>Students decide who sees their certificate. Links expire, and students can switch them off.</p></div>
+        <div class="card"><div class="icon">✎</div><h3>Corrections and bulk upload</h3><p>Fix a mistake by revoking and reissuing in one block, or issue a whole batch from a CSV file.</p></div>
+        <div class="card"><div class="icon">⎙</div><h3>PDF verification reports</h3><p>Employers download a report with every check and the block number for their hiring file.</p></div>
+        <div class="card"><div class="icon">☰</div><h3>Audit log and history</h3><p>Every issue, check and revocation is logged. Students can see who checked their certificate.</p></div>
+        <div class="card"><div class="icon">⚿</div><h3>Duplicate protection</h3><p>A student cannot hold two active certificates for the same degree from the same university.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLES -->
+  <section class="block rays-host light" id="roles">
+    <canvas class="rays" data-rays="loop,iris" data-theme="light" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Who it's for</span>
+        <h2>One system, three kinds of users</h2>
+        <p>Each account sees only what its role needs.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Universities</h3>
+          <p>Register with the university code. Each university gets its own signing key, registered on the chain.</p>
+          <ul>
+            <li>Issue one or many certificates</li>
+            <li>Revoke or correct a certificate</li>
+            <li>Download PDFs, see the audit log</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Employers</h3>
+          <p>Register, verify certificates by ID or QR code, and keep a PDF report for each check.</p>
+          <ul>
+            <li>Verify and compare candidate details</li>
+            <li>Download PDF reports</li>
+            <li>Cannot issue or revoke</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Students</h3>
+          <p>Register with your roll number to see, download and share every certificate issued to you.</p>
+          <ul>
+            <li>Download the PDF certificate</li>
+            <li>Share with expiring links and QR</li>
+            <li>See who checked your certificate</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="block alt rays-host dark" id="results">
+    <canvas class="rays" data-rays="wall,brush" data-theme="dark" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Verification results</span>
+        <h2>Four results, each with a clear meaning</h2>
+      </div>
+      <div class="grid-4">
+        <div class="card result-card rc-valid"><span class="badge b-valid">VALID</span><p style="margin-top:14px">Data matches the blockchain, the issuer is authorized, and the certificate is active.</p></div>
+        <div class="card result-card rc-revoked"><span class="badge b-revoked">REVOKED</span><p style="margin-top:14px">The data is genuine, but the university revoked the certificate on the chain.</p></div>
+        <div class="card result-card rc-invalid"><span class="badge b-invalid">INVALID</span><p style="margin-top:14px">The stored data no longer matches the fingerprint on the blockchain.</p></div>
+        <div class="card result-card rc-notfound"><span class="badge b-notfound">NOT FOUND</span><p style="margin-top:14px">No certificate exists with this ID. Check the ID and try again.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURITY -->
+  <section class="block rays-host light" id="security">
+    <canvas class="rays" data-rays="beam,fan" data-theme="light" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Security</span>
+        <h2>Built with careful defaults</h2>
+        <p>The design follows the security checklist from the project blueprint and fixes the weak points found in it.</p>
+      </div>
+      <ul class="sec-list">
+        <li><b>Only fingerprints on the chain</b><span>Names and roll numbers stay off the chain. Fingerprints are salted, so they cannot be guessed.</span></li>
+        <li><b>Signed transactions</b><span>Every issue and revoke is signed with the university's Ed25519 key and checked by the ledger.</span></li>
+        <li><b>Authorized issuers only</b><span>A university must be registered on the chain first, and it can only revoke what it issued.</span></li>
+        <li><b>Hashed passwords, signed tokens</b><span>Passwords use scrypt. Login tokens are signed and expire after two hours.</span></li>
+        <li><b>Role checks on every route</b><span>The server checks the account type, not just the screen you see.</span></li>
+        <li><b>Rate limits and lockout</b><span>Verification is limited per account, and repeated wrong passwords are locked out.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block alt rays-host dark" id="faq">
+    <canvas class="rays" data-rays="iris,loop" data-theme="dark" aria-hidden="true"></canvas>
+    <div class="wrap" style="max-width:820px">
+      <div class="section-head" style="margin-left:auto;margin-right:auto;text-align:center">
+        <span class="eyebrow">FAQ</span>
+        <h2>Common questions</h2>
+      </div>
+      <details>
+        <summary>Is this a real blockchain?</summary>
+        <p>Yes. CertiChain runs its own permissioned blockchain: blocks linked by hashes, signed transactions, and a full re-check that anyone can run from the explorer. It is not a public network such as Ethereum, so there are no gas fees. The project also includes a Solidity contract for moving the same design to a public testnet.</p>
+      </details>
+      <details>
+        <summary>Why not put all the data on the blockchain?</summary>
+        <p>Data on a chain can never be deleted, and India's Digital Personal Data Protection Act, 2023 gives people a right to erasure. So only a salted fingerprint goes on the chain, and the personal data stays in the database.</p>
+      </details>
+      <details>
+        <summary>Can a student change their degree details?</summary>
+        <p>No. Any change to the stored data no longer matches the fingerprint on the chain, so verification returns INVALID.</p>
+      </details>
+      <details>
+        <summary>What if the university makes a mistake?</summary>
+        <p>The university corrects it from the dashboard. The old certificate is revoked and a new one is issued in the same block. Both stay on the chain.</p>
+      </details>
+      <details>
+        <summary>Who can see a student's data?</summary>
+        <p>Students see their own certificates. The issuing university sees what it issued. An employer sees the details only after verifying with the certificate ID, and students can also share a link that expires. The public explorer shows no personal data.</p>
+      </details>
+      <details>
+        <summary>Is this production ready?</summary>
+        <p>It is a complete working project. A production system would also need HTTPS, a managed key store for the signing keys, a hosted database and several independent chain nodes.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band rays-host dark">
+    <canvas class="rays" data-rays="fan,iris" data-theme="dark" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h2>Ready to try CertiChain?</h2>
+      <p>Create an account in under a minute, or log in with a demo account.</p>
+      <div class="cta-row">
+        <a href="#register" class="btn btn-coral btn-lg">Create an account</a>
+        <a href="#login" class="btn btn-light btn-lg">Log in</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <h4>CertiChain</h4>
+          <p>Degree certificates anchored on a blockchain, so any change is detected and any revocation is permanent.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+          <a href="#security">Security</a>
+          <a href="#chain">Blockchain explorer</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div>
+          <h4>Account</h4>
+          <a href="#login">Log in</a>
+          <a href="#register">Register</a>
+          <a href="#dashboard">Dashboard</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 CertiChain. B.Tech CSE final-year project, University of Lucknow.</span>
+        <span>Demo password for all demo accounts: demo123456</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ================= AUTH (login / register) ================= -->
+<div id="authView" class="hidden page">
+  <div class="wrap">
+    <div class="auth-card">
+      <div class="tabs">
+        <button id="tabLogin" class="active" type="button">Log in</button>
+        <button id="tabRegister" type="button">Register</button>
+      </div>
+
+      <form id="loginForm">
+        <h2>Welcome back</h2>
+        <p>Log in to issue, verify or view certificates.</p>
+        <label for="lEmail">Email</label>
+        <input id="lEmail" name="email" type="email" autocomplete="username" required>
+        <label for="lPass">Password</label>
+        <input id="lPass" name="password" type="password" autocomplete="current-password" required>
+        <button class="btn btn-coral" type="submit" style="width:100%">Log in</button>
+        <p class="fine">Demo accounts: university@demo.edu, employer@demo.com, student@demo.edu. Password: demo123456</p>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <h2>Create an account</h2>
+        <p>Choose the account type that matches your role.</p>
+        <label for="roleSelect">Account type</label>
+        <select name="role" id="roleSelect">
+          <option value="university">University</option>
+          <option value="employer">Employer</option>
+          <option value="student">Student</option>
+        </select>
+        <label>Full name</label>
+        <input name="name" required>
+        <label>Email</label>
+        <input name="email" type="email" autocomplete="username" required>
+        <label>Password (8 or more characters)</label>
+        <input name="password" type="password" minlength="8" autocomplete="new-password" required>
+
+        <div id="uniFields">
+          <label>Institution name</label>
+          <input name="institution">
+          <label>University registration code</label>
+          <input name="registration_code">
+          <p class="fine">Demo code: CERTICHAIN-UNI-2026. A new university gets its own signing key and is registered on the blockchain.</p>
+        </div>
+        <div id="orgField" class="hidden">
+          <label>Organization name</label>
+          <input name="organization">
+        </div>
+        <div id="rollField" class="hidden">
+          <label>Roll number</label>
+          <input name="roll_no">
+        </div>
+
+        <button class="btn btn-coral" type="submit" style="width:100%">Create account</button>
+      </form>
+
+      <div id="authMsg" class="msg" role="status"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PUBLIC SHARE PAGE ================= -->
+<div id="shareView" class="hidden page">
+  <div class="wrap share-page">
+    <h2 style="margin-bottom:6px">Shared certificate</h2>
+    <p class="hint" style="margin-bottom:18px">The student shared this link so you can check the certificate. The result below is re-checked against the blockchain every time the page opens.</p>
+    <div id="shareBody"></div>
+  </div>
+</div>
+
+<!-- ================= CHAIN EXPLORER ================= -->
+<div id="chainView" class="hidden page">
+  <div class="wrap">
+    <div class="dash-head"><h2>Blockchain explorer</h2>
+      <button class="btn btn-coral btn-sm" id="validateBtn" type="button">Validate whole chain</button></div>
+    <p class="hint" style="margin-bottom:18px">Public view of the ledger. It holds only fingerprints, never names or roll numbers. Every block is linked to the one before it, and every transaction is signed.</p>
+    <div id="chainBanner"></div>
+    <div class="stats-row" id="chainStats"></div>
+    <div class="panel"><h3>Authorized universities</h3><div id="issuerList"></div></div>
+    <h3 style="margin:26px 0 12px">Blocks (newest first)</h3>
+    <div id="blockList"></div>
+    <button class="btn btn-outline btn-sm hidden" id="moreBlocks" type="button">Load older blocks</button>
+  </div>
+</div>
+
+<!-- ================= APP (dashboards) ================= -->
+<div id="appView" class="hidden page">
+  <div class="wrap">
+
+    <!-- UNIVERSITY -->
+    <div id="universityPanel" class="hidden">
+      <div class="dash-head"><h2>University dashboard</h2><a class="btn btn-outline btn-sm" href="#chain">Open blockchain explorer</a></div>
+      <div class="stats-row" id="uniStats"></div>
+
+      <div class="panel">
+        <h3>Issue a certificate</h3>
+        <form id="issueForm">
+          <div class="row2">
+            <div><label>Roll number</label><input name="roll_no" required></div>
+            <div><label>Student name</label><input name="student_name" required></div>
+          </div>
+          <div class="row3">
+            <div><label>Degree</label><input name="degree" placeholder="B.Tech" required></div>
+            <div><label>Branch</label><input name="branch" placeholder="Computer Science &amp; Engineering" required></div>
+            <div><label>Year</label><input name="year" placeholder="2027" inputmode="numeric" maxlength="4" required></div>
+          </div>
+          <label>Student email (optional)</label>
+          <input name="student_email" type="email" placeholder="If set, only the student account with this email can see it">
+          <button class="btn btn-coral" type="submit">Issue certificate</button>
+          <div id="issueMsg" class="msg" role="status"></div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>Bulk upload (CSV)</h3>
+        <p class="hint" style="margin-bottom:12px">Columns: roll_no, student_name, degree, branch, year, student_email (optional). Up to 200 rows. All rows are checked first, and they are written to the blockchain as one block. <a href="#" id="csvTemplate">Download a template</a></p>
+        <input type="file" id="csvFile" accept=".csv,text/csv">
+        <div id="bulkPreview" class="hint" style="margin-top:10px"></div>
+        <button class="btn btn-coral" id="bulkBtn" type="button" disabled>Issue all rows</button>
+        <div id="bulkMsg" class="msg" role="status"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Issued certificates</h3>
+        <div class="toolbar"><div><label for="certSearch">Search by ID, name or roll number</label><input id="certSearch" placeholder="Type to filter"></div></div>
+        <div id="issuedList" class="table-scroll"></div>
+      </div>
+      <div class="panel"><h3>Recent verifications of your certificates</h3><div id="uniHistory" class="table-scroll"></div></div>
+      <div class="panel"><h3>Audit log</h3><div id="auditList" class="table-scroll"></div></div>
+
+      <dialog id="reissueDlg">
+        <h3>Correct a certificate</h3>
+        <p class="hint">This revokes the old certificate and issues a corrected one in the same block. The old one stays on the chain as a revoked record.</p>
+        <form id="reissueForm">
+          <input type="hidden" name="cert_id">
+          <div class="row2">
+            <div><label>Roll number</label><input name="roll_no" required></div>
+            <div><label>Student name</label><input name="student_name" required></div>
+          </div>
+          <div class="row3">
+            <div><label>Degree</label><input name="degree" required></div>
+            <div><label>Branch</label><input name="branch" required></div>
+            <div><label>Year</label><input name="year" maxlength="4" required></div>
+          </div>
+          <label>Reason</label>
+          <input name="reason" placeholder="For example: spelling mistake in name">
+          <div class="actions" style="margin-top:18px">
+            <button class="btn btn-coral" type="submit" style="margin:0">Revoke and reissue</button>
+            <button class="btn btn-outline" type="button" id="reissueCancel" style="margin:0">Cancel</button>
+          </div>
+          <div id="reissueMsg" class="msg" role="status"></div>
+        </form>
+      </dialog>
+    </div>
+
+    <!-- EMPLOYER -->
+    <div id="employerPanel" class="hidden">
+      <div class="dash-head"><h2>Employer dashboard</h2><a class="btn btn-outline btn-sm" href="#chain">Open blockchain explorer</a></div>
+      <div class="panel">
+        <h3>Verify a certificate</h3>
+        <form id="verifyForm">
+          <div class="verify-row">
+            <div>
+              <label for="vId">Certificate ID (or the link from the QR code)</label>
+              <input id="vId" name="id" placeholder="CC-XXXX-XXXX-XXXX-XXXX" required>
+            </div>
+            <button class="btn btn-coral" type="submit">Verify</button>
+          </div>
+          <details style="margin-top:14px;padding:12px 16px">
+            <summary style="font-size:14px">Also check the candidate's details (optional)</summary>
+            <div class="row2">
+              <div><label>Candidate name</label><input name="name"></div>
+              <div><label>Candidate roll number</label><input name="roll_no"></div>
+            </div>
+            <p class="hint" style="margin-top:8px">A valid certificate only proves the data is genuine. Comparing it with the candidate's details helps confirm it belongs to them.</p>
+          </details>
+        </form>
+        <div id="verifyResult"></div>
+      </div>
+      <div class="panel"><h3>Your verification history</h3><div id="empHistory" class="table-scroll"></div></div>
+    </div>
+
+    <!-- STUDENT -->
+    <div id="studentPanel" class="hidden">
+      <div class="dash-head"><h2>My certificates</h2></div>
+      <div class="panel"><div id="myList"></div></div>
+      <div class="panel"><h3>Active share links</h3><p class="hint" style="margin-bottom:10px">Only people with a link can see your certificate details. You can turn a link off at any time.</p><div id="shareList"></div></div>
+      <div class="panel"><h3>Who checked my certificates</h3><div id="stuHistory" class="table-scroll"></div></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="vendor/qrcode.js"></script>
+<script src="app.js" defer></script>
+<script src="story.js" defer></script>
+</body>
+</html>

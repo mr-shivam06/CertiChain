@@ -1,0 +1,13 @@
+data/
+node_modules/
+.env
+.env.*
+
+# Generated test PDFs
+certificate-lan.pdf
+test-certificate.pdf
+verification-report.pdf
+
+# Private keys and local secrets
+*.pem
+*.key

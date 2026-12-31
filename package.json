@@ -1,0 +1,15 @@
+{
+  "name": "certichain",
+  "version": "1.0.0",
+  "description": "Blockchain-based degree verification system (final-year project)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/api.test.js",
+    "seed": "node scripts/seed.js",
+    "tamper:db": "node scripts/tamper.js db",
+    "tamper:chain": "node scripts/tamper.js chain"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
